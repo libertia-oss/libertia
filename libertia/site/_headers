@@ -1,0 +1,23 @@
+# Cloudflare Pages : en-tetes de securite et cache du jeu Libertia.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+# Le jeu (3D) : modele compresse (meshopt) = WebAssembly ('wasm-unsafe-eval' n'autorise QUE la compilation WebAssembly, pas eval).
+# Le WebSocket est explicite pour le domaine du jeu (lignes remplies par outils/assembler-libertia.mjs --domaine=...).
+/villa/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; connect-src 'self' blob: https://cloudflareinsights.com__WSS__; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+
+# La page de gestion ne doit jamais etre gardee en cache.
+/gestion/*
+  Cache-Control: no-store
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mon avatar · Libertia</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/villa/visage.css?v=2e7497446d">
+</head>
+<body>
+<main>
+  <h1>Créer mon avatar à partir d'une photo</h1>
+  <p class="intro">Prenez-vous en photo de face, bien éclairé : l'avatar reprend la forme de votre visage, votre teint, vos yeux et vos cheveux. Vous pouvez ensuite tout retoucher.</p>
+  <div class="grille">
+    <div class="carte">
+      <div class="consentement">
+        <label><input type="checkbox" id="age"> <span>J'ai <b>13 ans ou plus</b>.</span></label>
+        <label><input type="checkbox" id="accord"> <span>J'accepte que ma photo soit <b>analysée sur mon appareil</b> pour dessiner mon avatar. Elle n'est ni envoyée ni gardée ; seuls des réglages (couleurs, forme des cheveux, de la barbe, lunettes, carrure, et si je les indique ma taille et fille/garçon), le relief de mon visage (478 points) et une image déformée de mon visage (jusqu'à 1024 px, sans fond ni cheveux) sont enregistrés. Je peux tout supprimer à tout moment. <a href="/villa/avatar/confidentialite/">En savoir plus</a></span></label>
+      </div>
+      <div class="photo" id="photo">Aucune photo</div>
+      <div class="boutons">
+        <label class="b inactif" id="choisir" aria-disabled="true">📷 Prendre / choisir une photo<input id="fichier" type="file" accept="image/*" capture="user" hidden disabled></label>
+      </div>
+      <div id="etat"></div>
+      <div class="prive">🔒 La photo est analysée sur votre appareil et n'est jamais envoyée ni enregistrée : seuls l'avatar, le relief du visage (des points) et une image du visage dépliée (jusqu'à 1024 px, sans fond ni cheveux) et des réglages (cheveux, barbe, lunettes, carrure) sont gardés. La photo en pied (facultative) est traitée de la même façon : seules quelques mesures de silhouette sont gardées.</div>
+    </div>
+    <div class="carte">
+      <div class="scene">
+        <div id="vue3d"></div>
+        <div class="cadrage" role="group" aria-label="Cadrage">
+          <button type="button" class="pastille actif" data-cadre="visage">Visage</button>
+          <button type="button" class="pastille" data-cadre="pied">En pied</button>
+          <button type="button" class="pastille" data-cadre="tourner" aria-pressed="true">⟳</button>
+        </div>
+      </div>
+      <ol class="etapes">
+        <li><b>1</b> Photo de face</li>
+        <li><b>2</b> Choisis ton style ci-dessous</li>
+        <li><b>3</b> « Utiliser cet avatar »</li>
+      </ol>
+      <nav class="onglets" role="tablist">
+        <button type="button" role="tab" class="onglet actif" data-onglet="coiffure">💇 Coiffure</button>
+        <button type="button" role="tab" class="onglet" data-onglet="tenue">👕 Tenue</button>
+        <button type="button" role="tab" class="onglet" data-onglet="corps">🧍 Corps</button>
+        <button type="button" role="tab" class="onglet" data-onglet="accessoires">🧢 Accessoires</button>
+        <button type="button" role="tab" class="onglet" data-onglet="personnages">🦸 Personnages</button>
+        <button type="button" role="tab" class="onglet" data-onglet="visage">🙂 Visage</button>
+      </nav>
+      <section class="panneau actif" data-panneau="coiffure">
+        <p class="aide">Touche une coiffure, puis une couleur. Tu peux changer autant de fois que tu veux.</p>
+        <div class="tuiles" id="tuilesCoiffure"></div>
+        <select id="coiffure" hidden></select>
+        <div class="ligne"><span>Couleur</span><div class="nuancier" id="nuancierCheveux"></div><input type="color" id="cheveux" title="Autre couleur"></div>
+        <label class="case"><input type="checkbox" id="barbe"> Barbe</label>
+      </section>
+      <section class="panneau" data-panneau="tenue">
+        <p class="aide">Choisis un haut, sa couleur, puis le bas et les chaussures.</p>
+        <div class="tuiles" id="tuilesTenue"></div>
+        <div class="ligne"><span>Couleur du haut</span><div class="nuancier" id="nuancierHaut"></div></div>
+        <div class="ligne"><span>Bas</span><select id="typeBas"><option value="pantalon">Pantalon</option><option value="short">Short</option><option value="jupe">Jupe</option></select><div class="nuancier" id="nuancierBas"></div></div>
+        <div class="ligne"><span>Chaussures</span><div class="nuancier" id="nuancierChaussures"></div></div>
+      </section>
+      <section class="panneau" data-panneau="corps" id="corps">
+        <p class="aide">Choisis une forme qui te ressemble, puis ajuste avec les curseurs. Rien n'est obligatoire.</p>
+        <div class="ligne"><span>Je suis</span>
+          <div class="choix3" id="choixGenre"><button type="button" data-genre="fille">👧 Une fille</button><button type="button" data-genre="garcon">👦 Un garçon</button><button type="button" data-genre="" class="actif">🤐 Je ne dis pas</button></div>
+          <select id="genre" hidden><option value=""></option><option value="fille"></option><option value="garcon"></option></select>
+        </div>
+        <div class="formes" id="formes"></div>
+        <select id="silhouette" hidden></select>
+        <div class="curseur"><div class="tete-curseur"><b>📏 Ma taille</b><span id="tailleTexte">170 cm</span></div><input type="range" id="tailleCm" min="145" max="195" step="1" value="170"><div class="bouts"><span>Petit</span><span>Grand</span></div></div>
+        <div class="curseur"><div class="tete-curseur"><b>⚖️ Corpulence</b></div><input type="range" id="corpulence" min="0.82" max="1.4" step="0.01"><div class="bouts"><span>Mince</span><span>Costaud</span></div></div>
+        <div class="curseur"><div class="tete-curseur"><b>💪 Épaules</b></div><input type="range" id="carrure" min="0.86" max="1.2" step="0.01"><div class="bouts"><span>Étroites</span><span>Larges</span></div></div>
+        <div class="curseur"><div class="tete-curseur"><b>🍐 Hanches</b></div><input type="range" id="hanches" min="0.86" max="1.25" step="0.01"><div class="bouts"><span>Étroites</span><span>Larges</span></div></div>
+        <div class="curseur"><div class="tete-curseur"><b>🙌 Envergure (bras)</b></div><input type="range" id="longBras" min="0.88" max="1.12" step="0.01" value="1"><div class="bouts"><span>Bras courts</span><span>Bras longs</span></div></div>
+        <div class="curseur"><div class="tete-curseur"><b>🦵 Jambes</b></div><input type="range" id="longJambes" min="0.9" max="1.1" step="0.01" value="1"><div class="bouts"><span>Courtes</span><span>Longues</span></div></div>
+        <div class="boutons"><button type="button" class="b second" id="corpsDepart">↺ Revenir au départ</button>
+        <label class="b second inactif" id="choisirCorps" aria-disabled="true">🧍 Photo en pied (facultatif)<input id="fichierCorps" type="file" accept="image/*" hidden disabled></label></div>
+        <div id="etatCorps" class="aide">Sans photo en pied, on choisit une forme d'après ton visage : change-la si elle ne te va pas.</div>
+      </section>
+      <section class="panneau" data-panneau="accessoires">
+        <p class="aide">Ajoute jusqu'à deux accessoires.</p>
+        <label class="case"><input type="checkbox" id="lunettes"> Lunettes (de vue)</label>
+        <div class="ligne"><span>Accessoire</span><select id="accessoire"></select></div>
+        <div class="ligne"><span>2ᵉ accessoire</span><select id="accessoire2"></select></div>
+      </section>
+      <section class="panneau" data-panneau="personnages">
+        <p class="aide">Transforme-toi en personnage ! Avec un personnage, ton visage photo est remplacé par le sien. Touche « Mon avatar » pour retrouver ton visage.</p>
+        <div class="cartes-perso" id="cartesPerso"></div>
+      </section>
+      <section class="panneau" data-panneau="visage">
+        <p class="aide">Corrige la couleur de la peau ou des yeux si besoin.</p>
+        <div class="ligne"><span>Peau</span><input type="color" id="peau"></div>
+        <div class="ligne"><span>Yeux</span><input type="color" id="yeux"></div>
+        <div class="reglages" id="reglages"></div>
+      </section>
+      <div class="boutons">
+        <button class="b plein" id="utiliser" type="button">✅ Utiliser cet avatar dans la villa</button>
+        <button class="b second" id="supprimer" type="button">🗑️ Supprimer mon avatar d'après photo</button>
+        <a class="b" href="/villa/">Retour à la villa</a>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module" src="/assets/villa/visage/creer-avatar.js?v=8dc8f0eb0d"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>La ville · Libertia</title>
+<meta name="description" content="Libertia : une ville 3D imaginaire où l’on vit, travaille, conduit, entreprend et joue entre amis.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D2240">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/villa/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=27dd08d77b">
+<link rel="preload" href="/assets/polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/villa/villa.css?v=e74e192147">
+<script type="module" src="/assets/villa/js/principal.js?v=18fd1313dc"></script>
+</head>
+<body class="villa">
+<div id="scene" aria-label="La villa en 3D"></div>
+
+<section id="porte" class="porte" aria-live="polite">
+  <div class="porte-carte">
+    <p class="porte-logo"><svg class="signe-libertia" viewBox="0 0 512 512" role="img" aria-label="Libertia"><rect width="512" height="512" rx="104" fill="#0D2240"/><path d="M168 112v236h190" fill="none" stroke="#FFFFFF" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><circle cx="368" cy="144" r="30" fill="#2D9CF6"/></svg></p>
+    <h1 id="porte-titre">Libertia</h1>
+    <p id="porte-texte">Ouverture de la porte…</p>
+    <div class="jauge" aria-hidden="true"><span id="porte-jauge"></span></div>
+    <p id="porte-actions" hidden></p>
+    <noscript><p>La villa a besoin de JavaScript.</p></noscript>
+  </div>
+</section>
+</body>
+</html>

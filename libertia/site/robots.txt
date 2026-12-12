@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /villa/
+Sitemap: https://libertia.online/sitemap.xml

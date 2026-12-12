@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jouer · Libertia</title>
+<meta name="description" content="Entrez dans Libertia, la ville 3D : votre e-mail, un pseudo, et c’est parti. Sur ordinateur, téléphone ou avec une manette.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050B1A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/jouer.css">
+<script type="module" src="/assets/js/jouer.js"></script>
+</head>
+<body>
+<main class="scene">
+  <section class="carte" aria-labelledby="titre">
+    <div class="logo" aria-hidden="true">Libertia</div>
+    <h1 id="titre">Entrez dans Libertia</h1>
+    <p class="accroche">Un monde 3D à explorer avec vos amis : voitures, maisons, métiers, jeux. Gratuit.</p>
+
+    <ol class="etapes" aria-label="Étapes">
+      <li data-etape="1" class="actif"><span>1</span>E-mail</li>
+      <li data-etape="2"><span>2</span>Code</li>
+      <li data-etape="3"><span>3</span>Pseudo</li>
+    </ol>
+
+    <noscript><p class="note erreur-js">Cette page a besoin de JavaScript : activez-le dans votre navigateur pour recevoir votre code et entrer dans le jeu.</p></noscript>
+
+    <form id="f-email" class="vue" novalidate>
+      <label for="email">Votre adresse e-mail</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nom@exemple.com" required>
+      <button class="gros" type="submit">Recevoir mon code</button>
+      <p class="etat" role="status" aria-live="polite"></p>
+      <div id="bloc-google">
+        <div class="ou"><span>ou</span></div>
+        <a class="google" href="/api/auth/connexion?jeu=1">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7C21.8 18.700 23 15.800 23 12.300Z"/><path fill="#34A853" d="M12 24c3.100 0 5.700-1 7.600-2.800l-3.700-2.900c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v3A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.600 14.700a7.200 7.200 0 0 1 0-4.600v-3H1.800a12 12 0 0 0 0 10.700l3.800-3.100Z"/><path fill="#EA4335" d="M12 4.800c1.700 0 3.200.6 4.400 1.700l3.300-3.300A12 12 0 0 0 1.800 7.100l3.800 3A7.200 7.200 0 0 1 12 4.800Z"/></svg>
+          Continuer avec Google
+        </a>
+      </div>
+    </form>
+
+    <form id="f-code" class="vue" novalidate hidden>
+      <p class="note">Un code à 6 chiffres vient d’être envoyé à <strong id="adresse"></strong>. Pensez à regarder dans les courriers indésirables.</p>
+      <label for="code">Code reçu par e-mail</label>
+      <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="000000" required>
+      <button class="gros" type="submit">Valider</button>
+      <p class="etat" role="status" aria-live="polite"></p>
+      <p class="liens">
+        <button type="button" id="renvoyer" class="lien">Renvoyer le code</button>
+        <button type="button" id="changer" class="lien">Changer d’adresse</button>
+      </p>
+    </form>
+
+    <form id="f-pseudo" class="vue" novalidate hidden>
+      <p class="note">Adresse vérifiée<span id="adresse-ok"></span>. Dernière étape : choisissez le nom qui s’affichera dans le jeu.</p>
+      <label for="pseudo">Votre pseudo dans le jeu</label>
+      <input id="pseudo" name="pseudo" type="text" autocomplete="nickname" minlength="2" maxlength="20" placeholder="Ex. Kevin, Awa225, LeBoss" required>
+      <p class="aide">2 à 20 caractères : lettres, chiffres, espace, point, tiret. Les autres joueurs verront ce nom, jamais votre e-mail.</p>
+      <label class="case"><input type="checkbox" name="age"><span>J’ai au moins 13 ans.</span></label>
+      <label class="case"><input type="checkbox" name="conditions"><span>J’accepte les <a href="/conditions/" target="_blank" rel="noopener">conditions d’utilisation</a> et la <a href="/confidentialite/" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+      <button class="gros" type="submit">Entrer dans la ville</button>
+      <p class="etat" role="status" aria-live="polite"></p>
+    </form>
+
+    <ul class="atouts" aria-label="Compatible avec">
+      <li>Ordinateur</li><li>Téléphone</li><li>Manette</li>
+    </ul>
+    <p class="pied">Un compte par adresse e-mail. Vous restez connecté 30 jours sur cet appareil.</p>
+    <nav class="pied liens-pied" aria-label="Liens utiles"><a href="/credits/">Crédits</a> · <a href="/conditions/">Conditions</a> · <a href="/confidentialite/">Vie privée</a> · <a href="/jouer/" aria-current="page">Jouer</a></nav>
+  </section>
+</main>
+</body>
+</html>

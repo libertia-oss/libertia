@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gestion · Libertia</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/jouer.css">
+<script type="module" src="/assets/js/gestion.js"></script>
+</head>
+<body>
+<article class="texte">
+  <p class="logo"><a href="/">Libertia</a> · gestion</p>
+  <p id="message" class="note">Chargement…</p>
+  <section id="baddies" hidden>
+    <h2>Demandes · espace Baddies <span id="nombre"></span></h2>
+    <p class="aide">Visible par vous seul. Une demande refusée perd sa photo et son numéro. Une demande acceptée entre à sa prochaine arrivée dans la villa.</p>
+    <p id="etat" class="etat" role="status" aria-live="polite"></p>
+    <ul id="liste" class="demandes"></ul>
+  </section>
+</article>
+</body>
+</html>

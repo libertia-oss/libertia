@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+dist/
+dist-libertia/
+*.log
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db

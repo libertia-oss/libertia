@@ -1,0 +1,14 @@
+# Example Cloudflare Pages / Workers configuration for Libertia.
+# Copy this file to wrangler.toml and fill in your own Cloudflare IDs.
+
+name = "libertia"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "site"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "libertia-db"
+database_id = "YOUR_CLOUDFLARE_D1_DATABASE_ID"
+
+[vars]
+DOMAINE = "libertia.example.com"

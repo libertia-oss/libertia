@@ -1,0 +1,40 @@
+{
+  "name": "libertia",
+  "version": "1.0.0",
+  "description": "Open-source 3D multiplayer open-world city & social simulation engine built with Three.js, WebGL, MediaPipe procedural 3D avatars, and Cloudflare Durable Objects.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "threejs",
+    "webgl",
+    "multiplayer-game",
+    "open-world",
+    "cloudflare-workers",
+    "durable-objects",
+    "mediapipe",
+    "3d-avatar",
+    "realtime-networking",
+    "serverless",
+    "open-source-game"
+  ],
+  "scripts": {
+    "build:client": "node outils/construire-villa.mjs",
+    "build:dist": "node outils/assembler-libertia.mjs",
+    "dev:server": "cd villa-serveur && npx wrangler dev",
+    "test:networking": "node outils/essai_fluidite.mjs",
+    "test:cities": "node outils/essai_villes.mjs",
+    "test:travel": "node outils/essai_voyages.mjs",
+    "test:vehicles": "node outils/essai_concession.mjs",
+    "test:economy": "node outils/essai_economie_libre.mjs",
+    "test:sports": "node outils/essai_sports_ville.mjs"
+  },
+  "devDependencies": {
+    "@dgreenheck/ez-tree": "^1.1.0",
+    "@mediapipe/tasks-vision": "^1.0.1",
+    "chess.js": "^1.4.0",
+    "esbuild": "^0.28.2",
+    "gltfpack": "^1.2.0",
+    "three": "^0.186.1",
+    "wrangler": "^4.132.0"
+  }
+}

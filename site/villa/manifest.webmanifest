@@ -1,0 +1,20 @@
+{
+  "name": "Libertia · la ville",
+  "short_name": "La ville",
+  "description": "La ville 3D imaginaire de Libertia : vivre, travailler, conduire, entreprendre et jouer entre amis.",
+  "id": "/villa/",
+  "start_url": "/villa/?source=app",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0D2240",
+  "theme_color": "#0D2240",
+  "lang": "fr",
+  "categories": ["games", "social", "education"],
+  "icons": [
+    { "src": "/assets/app/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/app/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/app/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

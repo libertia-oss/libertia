@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Libertia · la ville 3D où l’on vit, travaille et joue</title>
+<meta name="description" content="Libertia : une ville 3D imaginaire où l’on vit, travaille, conduit, entreprend et joue entre amis. Gratuit, sur ordinateur et téléphone.">
+<meta name="theme-color" content="#0D2240">
+<link rel="canonical" href="https://libertia.online/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Libertia">
+<meta property="og:title" content="Libertia · la ville 3D où l’on vit, travaille et joue">
+<meta property="og:description" content="Une ville 3D imaginaire où l’on vit, travaille, conduit, entreprend et joue entre amis. Gratuit, sur ordinateur et téléphone.">
+<meta property="og:url" content="https://libertia.online/">
+<meta property="og:image" content="https://libertia.online/assets/jeu/boulevard-jour.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Libertia","description":"Une ville 3D imaginaire où l’on vit, travaille, conduit, entreprend et joue entre amis.","url":"https://libertia.online/","inLanguage":"fr","genre":["Simulation","Jeu de vie","Multijoueur"],"playMode":"MultiPlayer","applicationCategory":"Game","operatingSystem":"Navigateur web","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"}}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/villa/manifest.webmanifest">
+<link rel="preload" href="/assets/polices/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/jouer.css">
+</head>
+<body>
+<main class="scene accueil">
+  <section class="carte" aria-labelledby="titre">
+    <div class="logo" aria-hidden="true">Libertia</div>
+    <h1 id="titre">La ville où l’on vit, travaille et joue</h1>
+    <p class="accroche">Voitures, maisons, métiers, commerces, sports et jeux : un monde 3D à explorer avec vos amis. Gratuit, sans téléchargement.</p>
+    <a class="gros" href="/jouer/">Jouer</a>
+    <ul class="atouts" aria-label="Compatible avec">
+      <li>Ordinateur</li><li>Téléphone</li><li>Manette</li>
+    </ul>
+    <p class="pied"><a href="/credits/">Crédits</a> · <a href="/conditions/">Conditions</a> · <a href="/confidentialite/">Vie privée</a></p>
+  </section>
+</main>
+<script>
+/* Joueur déjà connecté : on l'envoie directement dans le jeu (plus de page à traverser, plus de bouton à chercher). */
+try { fetch("/api/villa/avatar", { credentials: "same-origin", cache: "no-store" }).then(function (r) { if (r.ok) location.replace("/villa/"); }).catch(function () {}); } catch (e) {}
+</script>
+</body>
+</html>
